@@ -1,0 +1,6 @@
+secrets.toml
+.env
+*.zip
+lambda_package/
+*.csv
+__pycache__/
