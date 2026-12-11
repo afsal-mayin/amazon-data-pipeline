@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 
 load_dotenv()  # reads the .env file and loads its values
 
+TABLE = os.environ["TABLE_NAME"]
 month = datetime.now(timezone.utc).strftime("%Y-%m")
 
 # 1. Connect to MySQL and read the table
@@ -17,7 +18,7 @@ conn = mysql.connector.connect(
     database=os.environ["DB_NAME"],
 )
 cur = conn.cursor()
-cur.execute("SELECT * FROM amazon_products")
+cur.execute(f"SELECT * FROM {TABLE}")
 header = [col[0] for col in cur.description]
 rows = cur.fetchall()
 cur.close()
