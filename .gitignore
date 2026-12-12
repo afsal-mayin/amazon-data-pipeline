@@ -4,3 +4,4 @@ secrets.toml
 lambda_package/
 *.csv
 __pycache__/
+export_log.txt
